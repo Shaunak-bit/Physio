@@ -133,7 +133,7 @@ function validateForm(values, inquiryType) {
   const digitsOnly = values.phone.replace(/\D/g, '');
   if (!values.phone.trim()) {
     errors.phone = 'Please enter a contact phone number.';
-  } else if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+  } else if (!/^\+?[\d\s()-]+$/.test(values.phone.trim()) || digitsOnly.length < 7 || digitsOnly.length > 15) {
     errors.phone = 'Please enter a valid phone number (7 to 15 digits).';
   }
 
