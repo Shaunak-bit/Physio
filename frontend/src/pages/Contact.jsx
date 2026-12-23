@@ -154,22 +154,20 @@ export function Contact() {
   const isTablet = useMediaQuery(breakpoints.tablet);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Initialize enquiry toggle from ?type=appointment query parameter
-  const initialType = searchParams.get('type') === 'appointment' ? 'appointment' : 'general';
-  const [inquiryType, setInquiryType] = useState(initialType);
+  // Derive the active form mode directly from the ?type= query param so it
+  // always stays in sync (including when navigating while already on /contact).
+  const inquiryType = searchParams.get('type') === 'appointment' ? 'appointment' : 'general';
   const [values, setValues] = useState(initialFormValues);
   const [errors, setErrors] = useState({});
   const [submittedRecord, setSubmittedRecord] = useState(null);
   const [openFaqId, setOpenFaqId] = useState(faqs[0].id);
 
-  // Keep toggle in sync if user clicks "Book appointment" while already on /contact
+  // Clear any prior confirmation banner when switching between enquiry modes
   useEffect(() => {
-    const paramType = searchParams.get('type') === 'appointment' ? 'appointment' : 'general';
-    setInquiryType(paramType);
-  }, [searchParams]);
+    setSubmittedRecord(null);
+  }, [inquiryType]);
 
   const handleToggleType = (type) => {
-    setInquiryType(type);
     setSubmittedRecord(null);
     if (type === 'appointment') {
       setSearchParams({ type: 'appointment' }, { replace: true });
